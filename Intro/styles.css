@@ -1,0 +1,409 @@
+@font-face {
+    font-family: lemon;
+    src: url("./Fonts/LEMON.otf");
+
+    font-family: storm;
+    src: url("./Fonts/Storm Gust.otf")
+}
+
+:root {
+    --pageBg: rgb(213, 242, 255);
+    --text:rgb(176, 57, 231);
+    --title:rgb(255, 94, 196);
+    --hover:blueviolet;
+    --navBg: #84e6ff;
+    --navLink: blueviolet;
+    --navHover:rgb(176, 57, 231);
+    --navHoverBg:#b1efff;
+    --buttonBg:rgb(176, 57, 231);
+    --buttonText:#84e6ff;
+    --buttonBorder:black;
+    --buttonHover: darkorchid;
+}
+
+[data-theme = dark] {
+    --pageBg: rgb(0, 72, 106);
+    --text:rgb(228, 169, 255);
+    --title:rgb(255, 94, 196);
+    --hover:rgb(200, 141, 254);
+    --navBg: #0a89a9;
+    --navLink: rgb(228, 169, 255);
+    --navHover:rgb(132, 0, 255);
+    --navHoverBg:#15a1c4;
+    --buttonBg:rgb(228, 169, 255);
+    --buttonText:rgb(0, 72, 106);
+    --buttonBorder:black;
+    --buttonHover: rgb(200, 141, 254);
+}
+
+ /* :root {
+    color-scheme: light dark;
+    background-color: (rgb(213, 242, 255), rgb(0, 72, 106));
+    color: (rgb(176, 57, 231), rgb(228, 169, 255));
+
+    /* page title /
+    .pageTitle{
+        color:(rgb(255, 94, 196),rgb(255, 94, 196) );
+    }
+
+    /* anchor tags /
+    a{
+       color:(rgb(176, 57, 231), rgb(228, 169, 255));
+    }
+    a:hover {
+        color:(blueviolet, rgb(200, 141, 254));
+    }
+
+    /* nav bar and links /
+    .navbar{
+        background-color: (#84e6ff,#0a89a9);
+    }
+    .nav-links a{
+        color:(light=blueviolet, dark=rgb(228, 169, 255));
+    }
+    .nav-links a:hover{
+        background-color: (#b1efff, #15a1c4);
+        color:(rgb(176, 57, 231),rgb(132, 0, 255));
+    }
+
+    /* Button /
+    button{
+    background-color: (rgb(176, 57, 231), rgb(228, 169, 255), );
+    border-color:(black, black);
+    color:(#84e6ff, rgb(0, 72, 106));
+    }
+    button:hover{
+    background-color: ( darkorchid, rgb(200, 141, 254));
+    }
+} 
+
+body{   
+font-family: lemon, serif;
+    text-decoration: none;
+}
+
+.pageTitle{
+    
+    font-style:italic;
+    font-weight: 700;
+    text-decoration-line: underline;
+    justify-self: center;
+}
+
+#username{
+    justify-self:center;
+}
+
+/* anchor tags /
+a{
+    text-decoration: none;
+}
+
+/* Navigation Bar stylink /
+.navbar {
+    padding: 0px 20px;
+    border-radius:11px;
+    overflow: hidden;
+}
+.nav-links{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content:flex-end;
+    
+}
+.nav-links a {
+    display: block;
+    justify-content:flex-end;
+    text-decoration: none;
+    padding: 10px 10px;
+    transition: background-color 0.3s;
+}
+.navtitle {
+    align-content: center;
+}
+
+/*buttons/
+button{
+    border-radius: 5px;
+    overflow: hidden;
+    font-family: lemon, serif;
+}
+
+button:hover{
+    cursor: pointer;
+}  */
+
+
+body{
+    background-color:var(--pageBg);
+    color:var(--text);
+    font-family: lemon, serif;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.pageTitle{
+    color:var(--title);
+    font-style:italic;
+    font-weight: 700;
+    /* font-family:'Times New Roman', Times, serif; */
+    text-decoration-line: underline;
+    justify-self: center;
+}
+
+#username{
+    justify-self:center;
+}
+
+/* anchor tags */
+a{
+    color:var(--text);
+    text-decoration: none;
+}
+a:hover{
+    color:var(--hover);
+}
+
+/* Navigation Bar stylink */
+.navbar {
+    background-color: var(--navBg);
+    padding: 0px 20px;
+    border-radius:11px;
+    overflow: hidden;
+}
+.nav-links{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content:flex-end;
+    
+}
+.nav-links a {
+    display: block;
+    justify-content:flex-end;
+    color: var(--navLink);
+    text-decoration: none;
+    padding: 10px 10px;
+    transition: background-color 0.3s;
+}
+.nav-links a:hover{
+    background-color:var(--navHoverBg);
+    color:var(--navHover);
+}
+.navtitle {
+    align-content: center;
+    
+}
+/*buttons*/
+button{
+    background-color: var(--buttonBg);
+    border-radius: 5px;
+    overflow: hidden;
+    border-color:var(--buttonBorder);
+    color:var(--buttonText);
+    font-family: lemon, serif;
+}
+
+button:hover{
+    cursor: pointer;
+    background-color: var(--buttonHover);
+}
+
+/* .lightmode{
+    /* body{ /
+        background-color: rgb(213, 242, 255);
+        color:rgb(176, 57, 231);
+        font-family: lemon, serif;
+        text-decoration: none;
+    /* } /
+
+    .pageTitle{
+        color:rgb(255, 94, 196);
+        font-style:italic;
+        font-weight: 700;
+        /* font-family:'Times New Roman', Times, serif; /
+        text-decoration-line: underline;
+        justify-self: center;
+    }
+
+    #username{
+        justify-self:center;
+    }
+
+    /* anchor tags /
+    a{
+        color:rgb(176, 57, 231);
+        text-decoration: none;
+    }
+    a:hover{
+        color:blueviolet;
+    }
+
+    /* Navigation Bar stylink /
+    .navbar {
+        background-color: #84e6ff;
+        padding: 0px 20px;
+        border-radius:11px;
+        overflow: hidden;
+    }
+    .nav-links{
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content:flex-end;
+        
+    }
+    .nav-links a {
+        display: block;
+        justify-content:flex-end;
+        color: blueviolet;
+        text-decoration: none;
+        padding: 10px 10px;
+        transition: background-color 0.3s;
+    }
+    .nav-links a:hover{
+        background-color:#b1efff;
+        color:rgb(176, 57, 231);
+    }
+    .navtitle {
+        align-content: center;
+        
+    }
+    /*buttons/
+    button{
+        background-color: rgb(176, 57, 231);
+        border-radius: 5px;
+        overflow: hidden;
+        border-color:black;
+        color:#84e6ff;
+        font-family: lemon, serif;
+    }
+
+    button:hover{
+        cursor: pointer;
+        background-color: darkorchid;
+    }
+ } */
+
+/*Button page*/
+.button{
+    background-color: black;
+    color: red;
+    font-family: storm, serif;
+}
+.button h1{
+    justify-self: center;
+}
+.button img{
+    display: flex;
+    justify-self: center;
+}
+
+/* Butterfly Clicker */
+#butterfly{
+    cursor: pointer;
+    background-color:rgba(213, 242, 255, 0);
+    border-color:#8494ff00;
+}
+#butterfly:hover{
+    cursor: pointer;
+}
+
+/* .darkmode{
+    
+    background-color: rgb(0, 72, 106);
+    color:rgb(228, 169, 255);
+    font-family: lemon, serif;
+    text-decoration: none;
+
+    .pageTitle{
+        color:rgb(255, 94, 196);
+        font-style:italic;
+        font-weight: 700;
+        /* font-family:'Times New Roman', Times, serif; /
+        text-decoration-line: underline;
+        justify-self: center;
+    }
+
+    #username{
+        justify-self:center;
+    }
+
+    /* anchor tags /
+    a{
+    color:rgb(228, 169, 255);
+    text-decoration: none;
+    }
+    a:hover{
+        color:rgb(200, 141, 254);
+    }
+
+    /* Navigation Bar stylink /
+    .navbar {
+        background-color: #0a89a9;
+        padding: 0px 20px;
+        border-radius:11px;
+        overflow: hidden;
+    }
+    .nav-links{
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content:flex-end;
+        
+    }
+    .nav-links a {
+        display: block;
+        justify-content:flex-end;
+        color: rgb(228, 169, 255);
+        text-decoration: none;
+        padding: 10px 10px;
+        transition: background-color 0.3s;
+    }
+    .nav-links a:hover{
+        background-color:#15a1c4;
+        color:rgb(132, 0, 255);
+    }
+    .navtitle {
+        align-content: center;
+        
+    }
+
+    button{
+    background-color: rgb(228, 169, 255);
+    border-radius: 5px;
+    overflow: hidden;
+    border-color:black;
+    /* color:#84e6ff; /
+    color:rgb(0, 72, 106);
+    font-family: lemon, serif;
+    }
+    button:hover{
+    cursor: pointer;
+    background-color: rgb(200, 141, 254);
+    }
+
+    #mode{
+        
+    }
+} */
+
+#count_labelB{
+    display: flex;
+    justify-content: center;
+    font-size: xx-large;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+#butterfly{
+    display: flex;
+    justify-self: center;
+    padding-top: 0;
+    margin-top: 0;
+}

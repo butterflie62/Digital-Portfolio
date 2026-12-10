@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobbies!</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hobbies.html">Skills & Hobbies</a></li>
+            <li><button id="mode">Switch Theme</button></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1 class="pageTitle">Skills and Hobbies</h1>
+    </header>
+    
+    <main>
+        <!-- Extracurriculars -->
+        <h3>Extracurriculars</h3>
+        <ol>
+            <li>Robotics</li>
+            <li>Marching Band</li>
+            <li>Theater</li>
+
+        </ol>
+        <a href="https://team1676.com/" target="_blank" rel="noopener">
+            <img src="./Images/pioneer logo.png" alt="Robotics Team Logo" width="150">
+        </a>
+        <a href="https://hills.pascack.org/ph-life/extra-co-curricular-activities" target="_blank" rel="noopener">
+            <img src="./Images/phhsLogo.png" alt="Pascack Hills High School Logo" width="200">
+        </a>
+        <a href="https://www.pascackhillsplayers.com/" target="_blank" rel="noopener">
+            <img src="./Images/theaterLogo.png" alt="Pascack Hills Players Logo" width="150">
+        </a>
+
+        <!-- Hobbies -->
+        <h3>Hobbies</h3>
+        <ol id="hobbies">
+            <li>Watching Movies</li>
+                <ul>
+                    <li>The Sixth Sense</li>
+                    <li>Interstellar</li>
+                </ul>
+            <li>Reading 
+                <ul>
+                    <li>Mistborn</li>
+                    <li>Wax and Wayne</li>
+                    <li>Hungergames</li>
+                </ul> 
+            </li>
+            <li>Legos</li>
+            <li>Playing Alto Saxophone</li>
+            <li>Coding</li>
+            <li>Listening to Music</li>
+        </ol>
+        <input type="text" id="hobbyText">
+        <button id="add">add</button>
+    </main>
+    <footer>
+
+    </footer>
+
+</body>
+
+ <script>
+        // mode
+let modeToggle = document.getElementById('mode');
+
+const savedTheme = localStorage.getItem('theme');
+// Check system preference (returns true if user's OS is in dark mode)
+const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+} else {
+    document.documentElement.setAttribute('data-theme', 'light');
+}
+
+modeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    let newTheme = 'light';
+
+    if (currentTheme === 'light')
+        newTheme = 'dark';
+
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+
+});
+
+        // Hobby text
+           let add = document.getElementById('add');
+           let inputElement = document.getElementById('hobbyText');
+           inputElement.style.borderColor = "blueviolet"
+
+      add.addEventListener('click', function() {
+          let inputValue = inputElement.value.trim();
+
+          if (inputValue !== "") {
+            inputElement.style.borderColor = "blueviolet"
+            let ol = document.getElementById('hobbies');
+            let li = document.createElement('li');
+            li.textContent = inputValue;
+            ol.appendChild(li);
+            inputElement.value = "";
+          }
+          else{
+            inputElement.style.borderColor = "red";
+          }
+      });
+        // let addButton = document.getElementById('add');
+        // addButton.addEventListener('click', addHobby());
+
+        // //Hobby text
+        // let addButton = document.getElementById('add');
+        // addButton.addEventListener('click', addHobby());
+
+        // function addHobby() {
+        //     const hobbyList = document.getElementById("hobbies");
+        //     let input = document.getElementById("hobbyText");
+        //     if(input != "") {
+        //         hobbyList.push(input);
+        //         const ol = document.getElementById('hobbies');
+        //         const li = document.createElement('li');
+        //         li.textContent = input;
+        //         ol.appendChild(li);
+        //         input.value = "";
+        //         input.focus(); 
+        //     }
+        // }
+    </script>
+</html>
